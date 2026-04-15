@@ -1,0 +1,263 @@
+body {
+  margin: 0;
+
+  /* 🌌 Neon Romantic Gradient */
+  background: linear-gradient(-45deg, #000000, #0a0a0a, #1a001a, #000000);
+  background-size: 400% 400%;
+  animation: gradientMove 12s ease infinite;
+
+  color: #d8b4fe;
+  font-family: 'Poppins', sans-serif;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  flex-direction: column;
+  text-align: center;
+  overflow: hidden;
+  overflow-y: auto;
+  padding: 20px;
+}
+
+/* ✨ Soft neon overlay */
+body::before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle, rgba(0,255,255,0.05), transparent);
+  pointer-events: none;
+}
+
+/* 🎬 Gradient animation */
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* 🚪 Start screen */
+#start {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: black;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 2rem;
+  cursor: pointer;
+}
+
+/* 📦 Main container */
+#main {
+  display: none;
+  transform: scale(0.85);
+  transform-origin: center;
+}
+
+/* ✨ Main text */
+#text {
+  font-size: 1.4rem;
+  max-width: 700px;
+  line-height: 1.6;
+  color: #d8b4fe;
+  text-shadow: 0 0 10px rgba(255,255,255,0.3);
+  font-weight: 500;
+}
+
+/* 💬 Guess section */
+#final {
+  margin-top: 20px;
+  font-size: 1.1rem;
+  opacity: 0;
+  transition: 1s;
+  cursor: pointer;
+  color: #ffd6a5;
+}
+
+/* 💖 Reveal */
+#reveal {
+  display: none;
+  margin-top: 15px;
+  font-size: 2rem;
+  line-height: 1.6;
+  color: #ff4d6d;
+  font-family: 'Dancing Script', cursive;
+  text-shadow: 0 0 15px #ff4d6d, 0 0 30px #ff4d6d;
+}
+
+/* ✍ Name */
+#nameReveal {
+  display: none;
+  margin-top: 10px;
+  font-size: 1.4rem;
+  color: #00f5ff;
+  font-family: 'Dancing Script', cursive;
+  text-shadow: 0 0 10px #00f5ff;
+}
+
+/* ❤️ Floating hearts */
+.heart {
+  position: absolute;
+  color: red;
+  animation: float 5s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes float {
+  0% { transform: translateY(100vh); }
+  100% { transform: translateY(-10vh); }
+}
+
+/* ✨ Particles */
+.particle {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: white;
+  opacity: 0.6;
+  border-radius: 50%;
+  animation: floatUp 10s linear infinite;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(100vh); opacity: 0; }
+  50% { opacity: 0.7; }
+  100% { transform: translateY(-10vh); opacity: 0; }
+}
+
+/* 💖 Buttons */
+#buttons {
+  margin-top: 20px;
+  display: none;
+}
+
+.btn {
+  padding: 10px 20px;
+  margin: 10px;
+  border: none;
+  border-radius: 20px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.yes {
+  background: #ff4d6d;
+  color: white;
+  box-shadow: 0 0 10px #ff4d6d, 0 0 20px #ff4d6d;
+}
+
+.no {
+  background: #333;
+  color: white;
+  position: relative;
+}
+
+/* 💖 Highlight (Lipi Madam) */
+.highlight {
+  color: #ff4d6d;
+  font-weight: bold;
+  display: inline-block;
+  animation: neonPulse 1.5s infinite alternate;
+}
+
+@keyframes neonPulse {
+  0% {
+    transform: scale(1);
+    text-shadow: 0 0 5px #ff4d6d, 0 0 10px #ff4d6d;
+  }
+  100% {
+    transform: scale(1.2);
+    text-shadow: 0 0 20px #ff4d6d, 0 0 40px #ff4d6d;
+  }
+}
+
+/* 💥 Final confession */
+.finalLine {
+  color: #ff4d6d;
+  font-weight: bold;
+  font-size: 1.4rem;
+  margin-top: 10px;
+  margin-bottom: 8px;
+  display: block;
+  animation: neonGlow 1.5s infinite alternate;
+}
+
+@keyframes neonGlow {
+  from {
+    text-shadow: 0 0 10px #ff4d6d, 0 0 20px #ff4d6d;
+  }
+  to {
+    text-shadow: 0 0 30px #ff4d6d, 0 0 60px #ff4d6d;
+  }
+}
+.revealBtn {
+  margin-top: 10px;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 20px;
+  background: #ff4d6d;
+  color: white;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: 0.3s;
+}
+
+.revealBtn:hover {
+  background: #ff1e4d;
+  transform: scale(1.05);
+}
+
+/* 💖 click animation */
+.revealBtn:active {
+  transform: scale(0.9);
+}
+
+/* ✨ glow flash */
+.flash {
+  animation: flashEffect 0.4s;
+}
+
+@keyframes flashEffect {
+  0% { box-shadow: 0 0 0px #ff4d6d; }
+  50% { box-shadow: 0 0 25px #ff4d6d; }
+  100% { box-shadow: 0 0 0px #ff4d6d; }
+}
+
+.futureLine {
+  color: #ffd166 !important; /* golden */
+  font-family: 'Quicksand', sans-serif;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.8;
+  letter-spacing: 0.5px;
+  display:block;
+  margin-top: 12px;
+  padding: 0 10px;
+  text-shadow: 0 0 5px #ffd166, 0 0 10px rgba(255,209,102,0.6);
+  animation: futureGlow 1.5s infinite alternate;
+}
+
+@keyframes futureGlow {
+  from {
+    text-shadow: 0 0 5px #ffd166;
+  }
+  to {
+    text-shadow: 0 0 20px #ffd166;
+  }
+}
+
+#reveal span{
+  display: block;
+}
+
+
+@keyframes fall {
+  to {
+    transform: translateY(100vh);
+    opacity: 0;
+  }
+}
